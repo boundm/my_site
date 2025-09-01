@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>reborn</title>
+  <style>
+    :root{
+      --bg:#0a0a0a;
+      --gold-light:#f9e79f;
+      --gold-mid:#d4af37;
+      --gold-dark:#8b6b1f;
+    }
+
+    *{box-sizing:border-box;}
+    html,body{height:100%;margin:0;}
+    body{
+      background:var(--bg);
+      display:flex;align-items:center;justify-content:center;
+      overflow:hidden;
+      font-family: 'Segoe UI', sans-serif;
+      perspective: 1200px; /* для эффекта камеры */
+    }
+
+    .scene{
+      transform-style:preserve-3d;
+      transition: transform 0.2s ease-out;
+    }
+
+    h1{
+      margin:0;
+      font-size: clamp(60px, 14vw, 240px);
+      font-weight:900;
+      text-transform:lowercase;
+      letter-spacing:.05em;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold-mid), var(--gold-light));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      text-shadow: 0 0 25px rgba(212,175,55,0.4);
+      animation: breathe 6s ease-in-out infinite;
+      cursor: default;
+    }
+
+    h1:hover{
+      text-shadow: 0 0 40px rgba(247, 190, 136, 0.6)
+    }
+
+    @keyframes breathe{
+      0%,100%{transform:translateZ(0);}
+      50%{transform:translateZ(20px);}
+    }
+
+    /* Легкий золотой шумовой фон */
+    .grain{
+      position:fixed; inset:0;
+      background-image: url('data:image/svg+xml;utf8,\
+        <svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 140 140">\
+          <filter id="n">\
+            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>\
+          </filter>\
+          <rect width="100%" height="100%" filter="url(%23n)" fill="white" opacity="0.04"/>\
+        </svg>');
+      mix-blend-mode:overlay;
+      opacity:.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <h1 id="title">reborn</h1>
+  </div>
+  <div class="grain"></div>
+
+  <script>
+    const scene=document.querySelector('.scene');
+    document.addEventListener('mousemove', e=>{
+      const {innerWidth:w, innerHeight:h}=window;
+      const dx=(e.clientX-w/2)/(w/2);
+      const dy=(e.clientY-h/2)/(h/2);
+      scene.style.transform=`rotateX(${dy*20}deg) rotateY(${-dx*20}deg)`;
+    });
+  </script>
+</body>
+</html>
